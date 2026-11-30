@@ -1,4 +1,4 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 import { readdirSync, readFileSync } from 'fs';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [
     dts({
       tsconfigPath: './tsconfig.build.json',
-      rollupTypes: true,
+      bundleTypes: true,
       // fails the build when the generated declarations import a type by a node_modules path,
       // which does not resolve in a consumer's installation
       afterBuild: () => {
